@@ -83,3 +83,19 @@ you are kinda screwed and you are left with fewer choices
 `git checkout --theirs [binary filename]` will give you the branch-you-tried-to-merge-in's version of `[binary filename]`
 
 once you have chosen who's version of the file you want for all the binary files, test things, then `git add` those files.
+
+### Side note
+If you are having issues with git lfs failing, you may need to disable smudge for a while then install it back in. Something like this:
+```
+// Skip smudge - We'll download binary files later in a faster batch
+git lfs install --skip-smudge
+
+// Do git clone here
+git clone ...
+
+// Fetch all the binary files in the new clone
+git lfs pull
+
+// Reinstate smudge
+git lfs install --force
+```
